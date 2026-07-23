@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="مختبر تفاعلي لتعلم مفردات ألمانية أساسية عبر النطق والتصريف والأزمنة والحوارات والقطع والتمارين.">
+  <meta name="theme-color" content="#1f5e54">
+  <title>Deutsch Wortschatz Lab | مختبر المفردات الألمانية</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="التنقل بين وحدات التعلم">
+      <div class="brand-panel">
+        <a class="brand" href="#start" data-route="start" aria-label="الصفحة الرئيسية">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 72 72">
+              <path d="M14 17h44v38H14z" fill="none" stroke="currentColor" stroke-width="3" rx="6"/>
+              <path d="M22 27h28M22 36h18M22 45h24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="52" cy="45" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="m57 50 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span><strong>Deutsch Lab</strong><small>كلمة · جملة · موقف · مراجعة</small></span>
+        </a>
+        <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">×</button>
+      </div>
+      <nav id="course-nav" class="course-nav" aria-label="خريطة الدرس"></nav>
+      <div class="sidebar-progress">
+        <div class="progress-copy"><span>الوحدات التي زرتها</span><strong id="progress-label">1 / 14</strong></div>
+        <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+        <div class="sidebar-actions">
+          <button class="text-button" id="reset-progress" type="button">تصفير التقدّم</button>
+          <button class="text-button" id="clear-bookmarks" type="button">مسح المحفوظات</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title"><span class="pulse-dot" aria-hidden="true"></span><span id="current-section-label">ابدأ هنا</span></div>
+        <div class="topbar-actions">
+          <label class="search-box" for="site-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="site-search" type="search" placeholder="ابحث: Bahnhof، ينتظر، مغلق…" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <div class="language-switch" id="language-switch" role="group" aria-label="Interface language">
+            <button type="button" data-language="ar" class="active" aria-pressed="true">AR</button>
+            <button type="button" data-language="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="icon-button" id="bookmarks-button" type="button" aria-label="فتح المحفوظات" title="المحفوظات">★</button>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="المظهر">◐</button>
+          <label class="voice-select-wrap" for="voice-select"><span>الصوت</span><select id="voice-select" aria-label="اختيار صوت ألماني"><option>جارٍ تحميل الأصوات…</option></select></label>
+          <label class="rate-control" for="speech-rate"><span>السرعة</span><select id="speech-rate" aria-label="سرعة النطق"><option value="0.72">0.72×</option><option value="0.84" selected>0.84×</option><option value="0.95">0.95×</option><option value="1.05">1.05×</option><option value="1.15">1.15×</option></select></label>
+          <button class="icon-button" id="stop-speech" type="button" aria-label="إيقاف النطق" title="إيقاف النطق">■</button>
+          <button class="icon-button" id="print-button" type="button" aria-label="طباعة الوحدة" title="طباعة">⎙</button>
+        </div>
+        <div class="search-results" id="search-results" role="listbox" aria-label="نتائج البحث" hidden></div>
+      </header>
+
+      <main id="main-content" tabindex="-1"><div id="app-content" aria-live="polite"></div></main>
+
+      <footer class="site-footer">
+        <p><strong>Deutsch Wortschatz Lab</strong> يعمل دون اتصال بالإنترنت. النطق يعتمد على الأصوات المثبّتة في المتصفح أو النظام؛ يظهر Google Deutsch تلقائيًا عند توفره.</p>
+        <button class="text-button" data-route="reference" type="button">افتح المرجع السريع</button>
+      </footer>
+    </div>
+  </div>
+
+  <dialog class="bookmark-dialog" id="bookmark-dialog">
+    <div class="dialog-head"><div><p class="eyebrow">محفوظ للمراجعة</p><h2>المحفوظات</h2></div><button class="icon-button" id="close-bookmarks" type="button" aria-label="إغلاق">×</button></div>
+    <div id="bookmark-list"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="content.js"></script>
+  <script src="translations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
